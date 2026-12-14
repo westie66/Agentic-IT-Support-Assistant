@@ -1,1 +1,1 @@
-# IT-Support-Agentic-RAG-Engine
+# IT-Support-Agentic-Assistant
