@@ -1,1 +1,1 @@
-# IT-Support-Agentic-Assistant
+# Agentic IT Support Assistant
