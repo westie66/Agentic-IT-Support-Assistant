@@ -1,5 +1,8 @@
 # Agentic IT Support Assistant
 
+## Repository map
+
+```text
 .
 |-- .github/                 review checklist for changes
 |-- application.py            desktop launcher
@@ -20,3 +23,4 @@
 |-- openspec/                 earlier planning material
 |-- archive/                  disabled examples and optional S01 regression
 `-- ITI122 Architecture and Work Plan.pptx
+```
