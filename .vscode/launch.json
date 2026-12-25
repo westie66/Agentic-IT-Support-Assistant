@@ -1,0 +1,59 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Offline Demo (Zero API / Zero Internet)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.offline_demo",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {"PYTHONPATH": "${workspaceFolder}", "LLM_PROVIDER": "mock"}
+    },
+    {
+      "name": "Run Streamlit UI (Offline Mock Mode)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py", "--server.port=8501"],
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {"PYTHONPATH": "${workspaceFolder}", "LLM_PROVIDER": "mock"}
+    },
+    {
+      "name": "Run Streamlit UI (Local Ollama Offline LLM)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py", "--server.port=8501"],
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "LLM_PROVIDER": "ollama",
+        "OLLAMA_BASE_URL": "http://localhost:11434",
+        "OLLAMA_MODEL": "ollama/llama3.2:3b"
+      }
+    },
+    {
+      "name": "Run Streamlit UI (Live Groq Free Tier + Ollama Fallback)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py", "--server.port=8501"],
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {"PYTHONPATH": "${workspaceFolder}", "LLM_PROVIDER": "groq"}
+    },
+    {
+      "name": "Run Pytest Unit & Guardrail Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests", "-v"],
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {"PYTHONPATH": "${workspaceFolder}", "LLM_PROVIDER": "mock"}
+    }
+  ]
+}

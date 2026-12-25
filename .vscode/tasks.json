@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Ingest SOPs into ChromaDB",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python -m src.ingest_docs",
+      "windows": {"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe -m src.ingest_docs"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Pytest Suite",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/pytest tests -v",
+      "windows": {"command": "${workspaceFolder}\\.venv\\Scripts\\pytest.exe tests -v"},
+      "group": {"kind": "test", "isDefault": true},
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Start Full Stack (App + MySQL + Ollama)",
+      "type": "shell",
+      "command": "docker compose up --build -d",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Stop Full Stack",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    }
+  ]
+}

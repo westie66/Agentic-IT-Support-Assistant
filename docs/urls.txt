@@ -1,0 +1,4 @@
+# Add internal wiki, SharePoint, or vendor documentation URLs below (one per line).
+# Lines starting with # are ignored during `python -m src.ingest_docs`.
+# Example:
+# https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/error-789-l2tp-ipsec-vpn
