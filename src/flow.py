@@ -32,19 +32,27 @@ class ITSupportMultiAgentFlow(Flow[SupportFlowState]):
             task = Task(
                 description=(
                     f"Classify this IT support request into one or more routes from ['web', 'rag', 'mysql', 'general'].\n"
+                    f"Respond ONLY with a valid JSON object (no markdown fences) matching:\n"
+                    f'{{"routes": ["mysql", "rag"], "reasoning": "...", "extracted_entities": ["USR-1001", "Error 789"], "requires_synthesis": true}}\n\n'
                     f"Request: {self.state.user_prompt}\n"
-                    f"Use 'mysql' for user IDs (USR-xxxx), ticket IDs (TKT-xxxx), account lockouts, or asset warranties. "
-                    f"Use 'rag' for internal SOPs (VPN Error 789, password/MFA policy, laptop provisioning). "
-                    f"Use 'web' for external OS/software bugs or public vendor errors. "
-                    f"Use 'general' only if none of the above apply."
+                    f"Rules:\n"
+                    f"- Include 'mysql' for user IDs (USR-xxxx), ticket IDs (TKT-xxxx), account lockouts, or asset warranties.\n"
+                    f"- Include 'rag' for internal SOPs (VPN Error 789, password/MFA policy, laptop provisioning).\n"
+                    f"- Include 'web' for external OS/software bugs or public vendor errors.\n"
+                    f"- Include 'general' only if none of the above apply.\n"
+                    f"- Set 'requires_synthesis' to true whenever 2 or more routes are selected."
                 ),
-                expected_output="Structured RoutingDecision JSON.",
-                output_pydantic=RoutingDecision,
+                expected_output="Valid raw JSON matching RoutingDecision.",
                 agent=router,
             )
             crew = Crew(agents=[router], tasks=[task], verbose=False)
-            result = await asyncio.to_thread(crew.kickoff)
-            return result.pydantic if result.pydantic else mock_route_prompt(self.state.user_prompt)
+            raw = str(await asyncio.to_thread(crew.kickoff)).strip()
+            # Strip accidental markdown code fences if present
+            if raw.startswith("```"):
+                raw = raw.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+            decision = RoutingDecision.model_validate_json(raw)
+            decision.requires_synthesis = len(decision.routes) > 1
+            return decision
 
         try:
             self.state.decision = await run_with_free_tier_guard(_live_route)

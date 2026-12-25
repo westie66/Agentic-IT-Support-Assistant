@@ -56,13 +56,14 @@ prompt = st.text_area("Enter IT Support Ticket / Query:", value=default_text, he
 
 if st.button("🚀 Run Multi-Agent Diagnosis", type="primary") and prompt.strip():
     with st.spinner("Triaging ticket and dispatching specialist agents..."):
-        state = asyncio.run(run_support_ticket(prompt.strip()))
+        st.session_state["last_state"] = asyncio.run(run_support_ticket(prompt.strip()))
 
+if "last_state" in st.session_state:
+    state = st.session_state["last_state"]
     col1, col2 = st.columns([2, 1])
     with col1:
         st.subheader("✅ Resolution Output")
         st.markdown(state.final_response)
-
     with col2:
         st.subheader("📊 Execution Telemetry")
         st.json(

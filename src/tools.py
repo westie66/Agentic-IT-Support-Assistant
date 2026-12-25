@@ -69,7 +69,11 @@ def search_external_web(query: str, max_results: int = 4) -> str:
             pass
 
     try:
-        from duckduckgo_search import DDGS
+        try:
+            from ddgs import DDGS
+        except ImportError:
+            from duckduckgo_search import DDGS
+
         with DDGS() as ddgs:
             results = list(ddgs.text(query, max_results=max_results))
         if results:

@@ -1,8 +1,8 @@
 {
   "name": "IT Support Multi-Agent System",
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
-  "features": {"ghcr.io/devcontainers/features/docker-in-docker:2": {}},
-  "postCreateCommand": "pip install --upgrade pip && pip install -r requirements.txt && python -m src.ingest_docs",
+  "features": {"ghcr.io/devcontainers/features/docker-in-docker:2": {"moby": false}},
+  "postCreateCommand": "python -m pip install --upgrade pip && python -m pip install -r requirements.txt",
   "customizations": {
     "vscode": {
       "extensions": ["ms-python.python", "ms-python.vscode-pylance", "ms-azuretools.vscode-docker"]
